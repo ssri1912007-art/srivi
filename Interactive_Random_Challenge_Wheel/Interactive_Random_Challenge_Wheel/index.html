@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081329">
+  <meta name="description" content="Spin three wheels and discover your team's random creative challenge.">
+  <title>Challenge Wheel — Spin Your Fate</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Challenge Wheel home"><span class="brand-mark">✦</span> CHALLENGE<span>WHEEL</span></a>
+    <div class="top-actions"><span class="live-dot"></span><span>TEAM CHALLENGE MODE</span><button id="soundToggle" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">🔊</button></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span>✦</span> RANDOMIZE YOUR NEXT BIG IDEA</div>
+      <h1>SPIN YOUR <span>FATE.</span></h1>
+      <p>Three wheels. One wild challenge. Let chance decide what your team creates.</p>
+    </section>
+
+    <section class="team-panel panel">
+      <div class="team-field">
+        <label for="teamName">YOUR TEAM</label>
+        <input id="teamName" type="text" maxlength="28" placeholder="Enter your team name" value="The Brainstormers">
+      </div>
+      <div class="score-display">
+        <div><span class="score-label">TEAM SCORE</span><strong id="score">00</strong></div>
+        <button id="minusPoint" class="score-btn" aria-label="Remove one point">−</button>
+        <button id="plusPoint" class="score-btn plus" aria-label="Add one point">+</button>
+      </div>
+    </section>
+
+    <section class="wheels-grid" aria-label="Challenge wheels">
+      <article class="wheel-card panel" data-wheel="element">
+        <div class="wheel-heading"><span class="wheel-number">01</span><div><h2>ELEMENT</h2><p>What you build</p></div></div>
+        <div class="wheel-wrap"><div class="pointer"></div><canvas class="wheel-canvas" width="520" height="520" aria-label="Element challenge wheel"></canvas><div class="wheel-hub">GO<span>!</span></div></div>
+        <button class="spin-btn" data-spin="element"><span>↻</span> SPIN ELEMENT</button>
+        <div class="result-box"><span>YOUR ELEMENT</span><strong data-result="element">Waiting for your spin...</strong></div>
+      </article>
+
+      <article class="wheel-card panel" data-wheel="input">
+        <div class="wheel-heading"><span class="wheel-number">02</span><div><h2>INPUT</h2><p>How you operate it</p></div></div>
+        <div class="wheel-wrap"><div class="pointer"></div><canvas class="wheel-canvas" width="520" height="520" aria-label="Input method wheel"></canvas><div class="wheel-hub">GO<span>!</span></div></div>
+        <button class="spin-btn" data-spin="input"><span>↻</span> SPIN INPUT</button>
+        <div class="result-box"><span>YOUR INPUT</span><strong data-result="input">Waiting for your spin...</strong></div>
+      </article>
+
+      <article class="wheel-card panel" data-wheel="annoyance">
+        <div class="wheel-heading"><span class="wheel-number">03</span><div><h2>ANNOYANCE STYLE</h2><p>Make the experience... interesting</p></div></div>
+        <div class="wheel-wrap"><div class="pointer"></div><canvas class="wheel-canvas" width="520" height="520" aria-label="Annoyance style wheel"></canvas><div class="wheel-hub">GO<span>!</span></div></div>
+        <button class="spin-btn" data-spin="annoyance"><span>↻</span> SPIN ANNOYANCE</button>
+        <div class="result-box"><span>YOUR ANNOYANCE</span><strong data-result="annoyance">Waiting for your spin...</strong></div>
+      </article>
+    </section>
+
+    <section class="twist-section panel">
+      <div class="twist-copy"><div class="eyebrow">✧ THE UNEXPECTED</div><h2>TWIST <span>CARD</span></h2><p>Drawn once per team. A little extra chaos for your creation.</p></div>
+      <div class="twist-card" id="twistCard"><div class="twist-icon">✧</div><span>YOUR TWIST AWAITS</span><strong>Draw a card to reveal your bonus challenge.</strong></div>
+      <button id="drawTwist" class="twist-btn">DRAW TWIST CARD <span>↗</span></button>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="panel instructions">
+        <div class="section-title"><span>⌁</span><div><h3>HOW TO PLAY</h3><p>Make it. Test it. Own it.</p></div></div>
+        <ol>
+          <li><b>01</b><span>Spin each wheel to reveal your team's challenge.</span></li>
+          <li><b>02</b><span>Draw a Twist Card for an extra constraint.</span></li>
+          <li><b>03</b><span>Build a creative solution and present your idea.</span></li>
+          <li><b>04</b><span>Use the score buttons to track your team's points.</span></li>
+        </ol>
+      </div>
+      <div class="panel challenge-summary">
+        <div class="section-title"><span>✦</span><div><h3>YOUR CHALLENGE</h3><p>Everything your team has rolled</p></div></div>
+        <div id="summary" class="summary-empty">Spin all three wheels to assemble your challenge.</div>
+        <button id="resetBtn" class="reset-btn">↺ RESET CHALLENGE</button>
+      </div>
+    </section>
+    <footer>MADE FOR BIG IDEAS <span>✦</span> BUILT FOR TEAMWORK</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

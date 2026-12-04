@@ -1,0 +1,10 @@
+{
+  "name": "Interactive Random Challenge Wheel",
+  "short_name": "Challenge Wheel",
+  "description": "Spin three wheels and discover your team's creative challenge.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#081329",
+  "theme_color": "#081329",
+  "icons": []
+}
